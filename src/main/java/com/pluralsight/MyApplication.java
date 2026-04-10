@@ -1,5 +1,4 @@
 package com.pluralsight;
-
 import java.util.Scanner;
 
 public class MyApplication {
@@ -27,29 +26,39 @@ public class MyApplication {
             System.out.println("Not old enough to vote");
         }
         System.out.println("-----------------------------------------------------------");
+
         //step 12
-        String notWelcome = (name.equalsIgnoreCase("Lara") ? "Not Welcome" : "WELCOME");
+        String notWelcome = (name.equalsIgnoreCase("Lara") ? "You're Not Welcome" : "WELCOME");
         System.out.println(notWelcome);
         System.out.println("-----------------------------------------------------------");
 
         message(name, age); //part of step 5
         System.out.println("-----------------------------------------------------------");
+
         drinking(name, age); //part of 8
         System.out.println("-----------------------------------------------------------");
-        sqRoot(25); //doesnt say print or get user input part 9
-        //System.out.println("-----------------------------------------------------------");
-        greater(10, 6); //step 11
+
+        double sqnumber = askNumber(myScanner);
+        double root = sqRoot(sqnumber); //part 9
+        System.out.println("This is the square root: " + root);
         System.out.println("-----------------------------------------------------------");
+
+        greater(myScanner); //step 11
+        System.out.println("-----------------------------------------------------------");
+
         //part of step 13
-        int large = larger(25, 600);
-        System.out.println(large);
+        double large = larger(5, 77);
+        System.out.println("The bigger number is: " + large);
         System.out.println("-----------------------------------------------------------");
+
         random();//step 14
         System.out.println("-----------------------------------------------------------");
+
         //step 15
-        int small = smaller(55, 423923);
-        System.out.println(small);
+        double small = smaller(22, 45);
+        System.out.println("The Smaller number is: " + small);
         System.out.println("-----------------------------------------------------------");
+        myScanner.close();
 
         //step 6
     }
@@ -91,24 +100,36 @@ public class MyApplication {
         }
     }
     //step 9
+    //step 9 scanner
+    public static double askNumber(Scanner sqrtScanner){
+        System.out.print("What number do you want squared: ");
+        return sqrtScanner.nextInt();
+    }
     public static double sqRoot(double number) {
         return Math.sqrt(number);
     }
     //step 11
-    public static void greater(int x, int y) {
+    public static void greater(Scanner greatScanner) {
+        System.out.print("First number: ");
+        int x = greatScanner.nextInt();
+        System.out.print("Second number: ");
+        int y = greatScanner.nextInt();
         boolean great = x > y;
-        System.out.println(great);
+        System.out.println("Is the first number greater then the second: " + great);
     }
     // step 13
-    public static int larger(int x, int y){
+    public static double larger(double x, double y){
         return Math.max(x, y);
     }
     // step 14
     public static void random(){
-        System.out.println((int)(Math.random() * 10) + 1);
+        System.out.println("A random number: ");
+        int max = 10;
+        int min = 1;
+        System.out.println((int)(Math.random() * (max - min) + 1 + min));
     }
     //step 15
-    public static int smaller(int x, int y) {
+    public static double smaller(double x, double y) {
         return Math.min(x, y);
     }
 }
